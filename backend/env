@@ -1,0 +1,4 @@
+DB_USER=admin
+DB_HOST=localhost
+DB_NAME=nokia
+DB_PORT=27017

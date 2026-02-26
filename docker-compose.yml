@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  db:
+    image: mongo        # Official MongoDB image
+    container_name: mongodb
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+    volumes:
+      - mongo-data:/data/db # Persist data
+  backend:
+    build: backend
+    environment:
+      DB_USER: admin
+      DB_PASSWORD: password123
+      DB_HOST: mongodb
+      DB_NAME: admin
+      DB_PORT: 27017
+      PORT: 8081
+      DB_PROD: true
+    depends_on:
+      - db
+    ports:
+      - "3001:8081"
+  web:
+    build: teachero
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+volumes:
+  mongo-data:

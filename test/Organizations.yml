@@ -1,0 +1,21 @@
+info:
+  name: Organizations
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: https://hackaton.es/api/
+  body:
+    type: json
+    data: |-
+      {
+        "label": "Test"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
